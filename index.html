@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Lokkhii 💖</title>
+
+<style>
+
+*{
+max-width:100%;
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#f0e6ff);
+padding:20px;
+}
+
+/* ENVELOPE */
+.envelope{
+width:50vw;
+max-width:200px;
+height:130px;
+background:#ff6fa1;
+position:relative;
+border-radius:10px;
+display:none;
+cursor:pointer;
+}
+
+.flap{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#ff4f8b;
+clip-path:polygon(0 0, 50% 60%, 100% 0);
+transition:0.6s;
+}
+
+.envelope.open .flap{
+transform:rotateX(180deg);
+}
+
+.letter{
+position:absolute;
+width:90%;
+height:90%;
+background:white;
+top:5%;
+left:5%;
+border-radius:10px;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:clamp(14px,3.5vw,20px);
+color:#ff4f8b;
+transform:translateY(100%);
+transition:0.6s;
+}
+
+.envelope.open .letter{
+transform:translateY(0);
+}
+
+/* PANDA */
+.panda{
+width:40vw;
+max-width:160px;
+margin-top:20px;
+display:none;
+}
+
+/* TEXT */
+h1{
+color:#ff4f8b;
+display:none;
+font-size:clamp(18px,5vw,24px);
+text-align:center;
+}
+
+/* BUTTONS */
+.buttons{
+margin-top:20px;
+display:none;
+gap:20px;
+justify-content:center;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:20px;
+cursor:pointer;
+}
+
+.yes{
+background:#ff4f8b;
+color:white;
+}
+
+.no{
+background:gray;
+color:white;
+}
+
+/* RESULT */
+#result{
+display:none;
+color:#ff4f8b;
+margin-top:15px;
+font-size:clamp(16px,4vw,20px);
+text-align:center;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 FIRST MUSIC -->
+<audio id="music1" src="softmusic.mp3"></audio>
+
+<!-- ENVELOPE -->
+<div class="envelope" id="env" onclick="openLetter()">
+  <div class="flap"></div>
+  <div class="letter">Do you love me? 🥺</div>
+</div>
+
+<!-- PANDA -->
+<img src="sad.png" id="panda" class="panda">
+
+<h1 id="question">Do you love me? 🥺</h1>
+
+<div class="buttons" id="btns">
+<button class="yes" onclick="sayYes()">YES 💖</button>
+<button class="no" id="noBtn">NO 💔</button>
+</div>
+
+<p id="result">I knew it 😍💖</p>
+
+<script>
+
+/* SHOW ENVELOPE */
+setTimeout(()=>{
+document.getElementById("env").style.display="block";
+},1000);
+
+/* OPEN LETTER */
+function openLetter(){
+const env=document.getElementById("env");
+env.classList.add("open");
+
+setTimeout(()=>{
+env.style.display="none";
+document.getElementById("panda").style.display="block";
+document.getElementById("question").style.display="block";
+document.getElementById("btns").style.display="flex";
+},1000);
+}
+
+/* NO BUTTON ESCAPE */
+const noBtn=document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", ()=>{
+let x=Math.random()*150-75;
+let y=Math.random()*150-75;
+noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+
+noBtn.addEventListener("click", ()=>{
+alert("No is not allowed 😏");
+});
+
+/* YES CLICK */
+function sayYes(){
+
+let m1 = document.getElementById("music1");
+m1.play();
+
+document.getElementById("panda").src="happy.png";
+document.getElementById("question").innerHTML="Awww I love you 💖";
+document.getElementById("result").style.display="block";
+
+/* ⏳ 5 sec stay */
+setTimeout(()=>{
+window.location.href="lock.html";
+},5000);
+
+}
+
+</script>
+
+</body>
+</html>

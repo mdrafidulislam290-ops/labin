@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>পরের জন্য প্রস্তুত তো আপনি ?💖</title>
+
+<style>
+
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:black;
+color:white;
+overflow:hidden;
+font-family:sans-serif;
+}
+body{
+transition:1s;
+}
+/* HEART */
+.heart{
+font-size:80px;
+animation:move 2s ease-in-out infinite;
+}
+
+@keyframes move{
+0%{transform:translateY(0) scale(1);}
+50%{transform:translateY(-50px) scale(1.3);}
+100%{transform:translateY(0) scale(1);}
+}
+
+/* TEXT */
+.message{
+opacity:0;
+margin-top:30px;
+font-size:2rem;
+font-style:italic;
+animation:fade 3s forwards;
+animation-delay:3s;
+}
+
+</style>
+</head>
+
+<body>
+<script>
+setTimeout(()=>{
+  window.location.href = "final.html";
+}, 6000); // 6 sec por next page e jabe
+</script>
+<div class="heart">💖</div>
+<script>
+setTimeout(()=>{
+  document.body.style.opacity = "0";
+  setTimeout(()=>{
+    window.location.href = "final.html";
+  },1000);
+},6000);
+</script>
+<div class="message">
+Why are you so kind bbe?🥹🥹
+</div>
+
+</body>
+</html>

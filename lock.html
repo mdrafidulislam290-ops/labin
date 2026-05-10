@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Lock 💖</title>
+
+<style>
+
+*{
+max-width:100%;
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+font-family:sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#f0e6ff);
+text-align:center;
+padding:20px;
+overflow:hidden;
+}
+
+/* LOCK */
+.lock-container{
+position:relative;
+font-size:clamp(60px,15vw,90px);
+}
+
+#lockIcon{
+position:absolute;
+top:-10px;
+left:50%;
+transform:translateX(-50%);
+font-size:clamp(20px,5vw,30px);
+}
+
+/* SHAKE */
+.shake{
+animation:shake 0.3s;
+}
+
+@keyframes shake{
+0%{transform:translateX(0);}
+25%{transform:translateX(-5px);}
+50%{transform:translateX(5px);}
+75%{transform:translateX(-5px);}
+100%{transform:translateX(0);}
+}
+
+/* TITLE */
+h1{
+color:#ff4f8b;
+font-size:clamp(18px,5vw,26px);
+max-width:90%;
+}
+
+/* INPUT */
+input{
+margin-top:20px;
+padding:12px;
+border-radius:20px;
+border:none;
+outline:none;
+text-align:center;
+font-size:clamp(14px,3.5vw,16px);
+width:80%;
+max-width:250px;
+}
+
+/* BUTTON */
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff4f8b;
+color:white;
+cursor:pointer;
+}
+
+/* MESSAGE */
+#msg{
+margin-top:15px;
+color:#ff4f8b;
+font-size:clamp(14px,4vw,18px);
+}
+
+/* SUCCESS */
+#success{
+display:none;
+margin-top:20px;
+font-size:clamp(20px,6vw,28px);
+color:#ff4f8b;
+animation:pop 0.6s ease;
+}
+
+@keyframes pop{
+0%{transform:scale(0);}
+100%{transform:scale(1);}
+}
+
+/* EMOJI FALL */
+.emoji-fall{
+position:fixed;
+top:-20px;
+font-size:clamp(18px,5vw,24px);
+animation:fall 5s linear forwards;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>
+Will you be mine forever ? 💖<br>
+if the ans is yes then give our love password 😙😙
+</h1>
+
+<!-- 🔊 MUSIC -->
+<audio id="musicLock" src="softmusic.mp3"></audio>
+
+<!-- LOCK -->
+<div class="lock-container">
+  <div id="lockHeart">💖</div>
+  <div id="lockIcon">🔒</div>
+</div>
+
+<!-- INPUT -->
+<input type="password" id="pass" placeholder="Enter password">
+<button onclick="checkPass()">Unlock 💖</button>
+
+<p id="msg"></p>
+
+<div id="success">
+Yaaaaaaaaaaa😭💗 💋
+</div>
+
+<script>
+
+let tries = 0;
+
+function checkPass(){
+
+let correct = "I<3u";
+let input = document.getElementById("pass").value.trim();
+
+let msg = document.getElementById("msg");
+let heart = document.getElementById("lockHeart");
+let lock = document.getElementById("lockIcon");
+
+if(input === correct){
+
+  msg.innerHTML = "";
+  lock.innerHTML = "🔓";
+  document.getElementById("success").style.display = "block";
+
+  /* 🔊 play music */
+  let m = document.getElementById("musicLock");
+  m.play();
+
+  /* 😭💋 falling effect */
+  let fallInterval = setInterval(()=>{
+    
+    let e=document.createElement("div");
+    e.className="emoji-fall";
+
+    let emojis=["😭","💋"];
+    e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+    e.style.left=Math.random()*100+"vw";
+
+    document.body.appendChild(e);
+
+    setTimeout(()=>e.remove(),5000);
+
+  },200);
+
+  setTimeout(()=>{
+    clearInterval(fallInterval);
+  },5000);
+
+  document.body.style.background="pink";
+
+  /* ⏳ 10 sec পরে next page */
+  setTimeout(()=>{
+    window.location.href="next.html";
+  },10000);
+
+}else{
+
+  tries++;
+
+  /* shake effect */
+  heart.classList.add("shake");
+  setTimeout(()=>heart.classList.remove("shake"),300);
+
+  if(tries === 1){
+    msg.innerHTML = "তার মানে আমায় ভালোবাসো না?";
+  }
+  else if(tries === 2){
+    msg.innerHTML = "সত্যি ?😭😭😭😭";
+  }
+  else if(tries === 3){
+    msg.innerHTML = "বাসলে তো password ধরতে পারতে🥹🥹🥹🥹";
+  }
+  else{
+    msg.innerHTML = "Accha amake inbox koro ami bolchi 😏";
+  }
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

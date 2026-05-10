@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story 💖</title>
+
+<style>
+
+body{
+margin:0;
+font-family:sans-serif;
+background:linear-gradient(to bottom,#ffe6f0,#f7f0ff);
+color:#4b2e3b;
+overflow-x:hidden;
+text-align:center;
+}
+
+/* SECTION */
+.section{
+padding:80px 20px;
+opacity:0;
+transform:translateY(50px);
+transition:1s;
+}
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* TITLE */
+h1{
+color:#ff4f8b;
+font-size:2.5rem;
+}
+
+/* TEXT */
+p{
+max-width:700px;
+margin:auto;
+font-size:1.2rem;
+line-height:1.8;
+}
+
+/* GALLERY */
+.gallery{
+margin-top:30px;
+}
+.gallery img{
+width:180px;
+margin:10px;
+border-radius:15px;
+transition:0.4s;
+}
+.gallery img:hover{
+transform:scale(1.1);
+}
+
+/* HEART */
+.heart{
+position:fixed;
+top:-10px;
+font-size:18px;
+animation:fall 5s linear;
+}
+@keyframes fall{
+to{transform:translateY(100vh);}
+}
+
+/* FINAL */
+.final{
+font-size:3rem;
+color:#ff4f8b;
+margin-top:40px;
+animation:glow 2s infinite alternate;
+}
+@keyframes glow{
+from{text-shadow:0 0 10px pink;}
+to{text-shadow:0 0 30px hotpink;}
+}
+.gift{
+font-size:60px;
+cursor:pointer;
+margin-top:30px;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div class="section">
+<h1 id="title"></h1>
+<p id="intro"></p>
+</div>
+
+<!-- LETTER -->
+<div class="section">
+<h1>For My Lokkhii 💌</h1>
+
+<p id="letter"></p>
+</div>
+
+<!-- GALLERY -->
+<div class="section">
+<h1>Heheee👀👀</h1>
+
+<div class="story">
+
+<!-- 1 -->
+<p>Hey chotu guide , tomar name ki?</p>
+<img src="duide.png">
+<!-- 2 -->
+<p>আমি নিজেই Confused যে আসল ফুল কোনটা । যাইহোক তোমার হাতে ফুল বেমানান , ফুলের হাতে তুমি বেশি মানানসই😙😙</p>
+<img src="ফুলের হাতে ফুল.png">
+
+<!-- 3 -->
+<p>এই মনোযোগ অন্য দিকে না দিয়ে এইদিকে দিলে ও তো হয় নাকি? এতো নিষ্ঠুর কেন তুমি? 😭😭</p>
+<img src=".png">
+
+<!-- 4 -->
+<p>আমার ছায়া নয় , তোমার সুখের ছায়াই যেন আমৃত্যু আমার সঙ্গী হয়💗💗</p>
+<img src="সুখের ছায়া.png">
+
+<!-- 5 -->
+<p>My foodie baby😛😛</p>
+<img src="খাদক.png">
+
+<!-- 6 -->
+<p>সারাদিন এইভাবে ঘুমালে হবে? একটু ভালোবাসলে ও তো পারো🥹🥹</p>
+<img src="ঘুমন্ত পরী.png">
+
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FINAL -->
+<div class="section">
+
+<h1>Tap the heart 💖</h1>
+
+<div class="gift" onclick="openGift()">
+💖
+</div>
+
+</div>
+</div>
+
+<script>
+function openGift(){
+window.location.href="proposal.html";
+}
+/* TYPING TITLE */
+let t="Our Beautiful Story 💖";
+let i=0;
+function typeTitle(){
+if(i<t.length){
+document.getElementById("title").innerHTML+=t[i++];
+setTimeout(typeTitle,80);
+}}
+typeTitle();
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+
+/* multiple emoji */
+let emojis=["💖","🎀","🐼"];
+h.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),5000);
+},300);
+/* INTRO */
+let intro="From strangers... to everything 💖";
+let j=0;
+function typeIntro(){
+if(j<intro.length){
+document.getElementById("intro").innerHTML+=intro[j++];
+setTimeout(typeIntro,40);
+}}
+typeIntro();
+
+/* LETTER */
+let msg="Jim… My lokkhi , you are the only reason for my happiness, I don't know if I could be the reason for your happiness, if you want to cross the border of my love, you will get hurt, because it is so wide and deep, will you be my Valentine?💗 আমি তোমাকে জঘন্যতম ভাবে বিষম ভীষণ ভালোবাসি , তুমি আমার শান্তি , তুমি আমার  হাসি , তুমি আমার সবকিছু ( আমি ও তোমার সবকিছুর কারণ হতে চাই , তোমার সবকিছু হতে চাই , সুযোগ কি পেতে পারি ?)😙";
+let k=0;
+function typeLetter(){
+if(k<msg.length){
+document.getElementById("letter").innerHTML+=msg[k++];
+setTimeout(typeLetter,35);
+}}
+typeLetter();
+
+/* SCROLL EFFECT */
+const sections=document.querySelectorAll(".section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+if(sec.getBoundingClientRect().top<window.innerHeight-100){
+sec.classList.add("show");
+}
+});
+});
+
+/* HEART EFFECT */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="💖";
+h.style.left=Math.random()*100+"vw";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),5000);
+},300);
+
+</script>
+
+</body>
+</html>
